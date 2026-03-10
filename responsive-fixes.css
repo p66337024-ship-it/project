@@ -1,0 +1,153 @@
+/* ===== RESPONSIVE FIXES FOR FULL PAGE WIDTH ===== */
+
+/* Ensure all pages take full viewport width */
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main containers should be responsive */
+.auth-container,
+.register-container,
+.landing-container,
+.user-container,
+.container {
+    width: 100%;
+    padding-left: max(15px, 5%);
+    padding-right: max(15px, 5%);
+}
+
+/* Ensure forms and cards scale properly */
+.auth-card,
+.register-card,
+.hero-section,
+.feature-card,
+.stat-card,
+.chart-card,
+.project-card,
+.task-card,
+.admin-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Fix dashboard layouts for full width */
+.dashboard {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.main-content {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Ensure grids are responsive */
+.stats-grid,
+.charts-section,
+.features-section,
+.projects-list,
+.tasks-list,
+.admins-list {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Remove any transform scale that might affect layout */
+@media (max-width: 1024px) {
+    body,
+    html {
+        transform: scale(1) !important;
+        zoom: 100% !important;
+    }
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    * {
+        transform: scale(1) !important;
+        zoom: 100% !important;
+    }
+    
+    body,
+    html {
+        width: 100vw;
+        overflow-x: hidden;
+    }
+    
+    .auth-container,
+    .register-container,
+    .landing-container,
+    .container {
+        width: 100%;
+        margin: 0;
+        padding: 0 15px;
+    }
+    
+    .auth-card,
+    .register-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .container,
+    .auth-container,
+    .register-container {
+        width: 100%;
+        padding: 0 12px;
+        margin: 0;
+    }
+}
+
+/* Ensure no horizontal scrolling */
+main,
+section,
+article,
+aside {
+    overflow-x: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Fix any modal or overlay width issues */
+.modal,
+.overlay,
+.dialog {
+    width: 100vw;
+    left: 0;
+    right: 0;
+}
+
+/* Remove scale/zoom from print and normal media */
+@media print {
+    body,
+    html {
+        zoom: 100% !important;
+        transform: scale(1) !important;
+    }
+}

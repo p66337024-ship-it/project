@@ -1,0 +1,967 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated background circles - optimized for performance */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    right: -50%;
+    width: 100vh;
+    height: 100vh;
+    background: radial-gradient(circle, rgba(126, 34, 206, 0.1) 0%, transparent 70%);
+    animation: float 20s ease-in-out infinite;
+    z-index: 0;
+    will-change: transform;
+    transform: translateZ(0); /* GPU acceleration */
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -50%;
+    left: -50%;
+    width: 100vh;
+    height: 100vh;
+    background: radial-gradient(circle, rgba(42, 82, 152, 0.1) 0%, transparent 70%);
+    animation: float 25s ease-in-out infinite reverse;
+    z-index: 0;
+    will-change: transform;
+    transform: translateZ(0); /* GPU acceleration */
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) translateZ(0); }
+    50% { transform: translate(30px, 30px) translateZ(0); }
+}
+
+/* Register Container */
+.register-container {
+    width: 100%;
+    max-width: 600px;
+    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Register Card - optimized transitions */
+.register-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    will-change: transform, box-shadow;
+}
+
+.register-card:hover {
+    box-shadow: 0 35px 60px rgba(0, 0, 0, 0.2), 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    transform: translateY(-8px);
+}
+
+/* Header */
+.register-header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 50px 30px 35px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.register-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    max-width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(126, 34, 206, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.register-header::after {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    left: -50%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.register-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.5px;
+}
+
+.register-header p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.3px;
+}
+
+/* Form */
+.register-form {
+    padding: 35px;
+    animation: fadeInScale 0.5s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Form Section */
+.form-section {
+    margin-bottom: 28px;
+}
+
+.form-section:last-of-type {
+    margin-bottom: 20px;
+}
+
+.section-title {
+    color: #1e3c72;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(30, 60, 114, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Form Field */
+.form-field {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+/* Inputs and Selects - optimized transitions */
+.form-field input,
+.form-field select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e8ecf1;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: #495057;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    font-family: inherit;
+    will-change: border-color, box-shadow;
+}
+
+.form-field input:hover,
+.form-field select:hover {
+    border-color: #d0d7de;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: #1e3c72;
+    box-shadow: 0 0 0 4px rgba(30, 60, 114, 0.08), 0 0 8px rgba(30, 60, 114, 0.15);
+    background: #ffffff;
+}
+
+/* Label - optimized for smooth floating animation */
+.form-field label {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    color: #95a3b3;
+    pointer-events: none;
+    transition: top 0.25s ease, left 0.25s ease, font-size 0.25s ease, color 0.25s ease;
+    background: #ffffff;
+    padding: 0 4px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    will-change: top, left, font-size;
+}
+
+/* Floating label on focus or when has value */
+.form-field input:focus + label,
+.form-field input:not(:placeholder-shown) + label,
+.form-field select:focus + label,
+.form-field.filled label {
+    top: -10px;
+    left: 14px;
+    font-size: 0.75rem;
+    color: #1e3c72;
+    background: white;
+    font-weight: 600;
+}
+
+/* Password toggle button */
+.password-toggle {
+    padding: 8px 12px;
+    color: #95a3b3;
+    transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+    color: #1e3c72;
+}
+
+/* Button - optimized transitions */
+.register-btn {
+    width: 100%;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: background 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(30, 60, 114, 0.25), 0 0 1px rgba(255, 255, 255, 0.3) inset;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform, box-shadow;
+}
+
+.register-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.4s ease;
+}
+
+.register-btn:hover::before {
+    left: 100%;
+}
+
+.register-btn:hover {
+    background: linear-gradient(135deg, #2a5298 0%, #3a6eab 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(30, 60, 114, 0.3), 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+.register-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(30, 60, 114, 0.25);
+}
+
+/* Error Message */
+.error-message {
+    color: #e74c3c;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: rgba(231, 76, 60, 0.1);
+    border-left: 3px solid #e74c3c;
+    border-radius: 6px;
+    display: none;
+}
+
+.error-message:not(:empty) {
+    display: block;
+}
+
+/* Footer Text */
+.footer-text {
+    text-align: center;
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-top: 16px;
+}
+
+.footer-text a {
+    color: #1e3c72;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.footer-text a:hover {
+    color: #2a5298;
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .register-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .register-card {
+        border-radius: 20px;
+    }
+
+    .register-header {
+        padding: 40px 20px 28px;
+    }
+
+    .register-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .register-header p {
+        font-size: 0.85rem;
+    }
+
+    .register-form {
+        padding: 25px;
+    }
+
+    .form-section {
+        margin-bottom: 22px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .section-title {
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+    }
+
+    .form-field {
+        margin-bottom: 16px;
+    }
+
+    .form-field input,
+    .form-field select {
+        padding: 12px 14px;
+        font-size: 0.9rem;
+    }
+
+    .form-field label {
+        top: 12px;
+        left: 14px;
+        font-size: 0.9rem;
+    }
+
+    .form-field input:focus + label,
+    .form-field input:not(:placeholder-shown) + label,
+    .form-field select:focus + label {
+        top: -8px;
+        left: 12px;
+        font-size: 0.7rem;
+    }
+
+    .register-btn {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+    }
+}
+
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-height: 48px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25), 0 2px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: left 0.5s ease;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(59, 130, 246, 0.35), 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+}
+
+button:focus {
+    outline: 2px solid rgba(59, 130, 246, 0.5);
+    outline-offset: 2px;
+}
+.footer-text {
+    margin-top: 18px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+}
+
+.footer-text a {
+    color: #7fb3ff;
+    text-decoration: none;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
+
+#error {
+    color: #ff6b6b;
+    font-size: 14px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Responsive Design */
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+    .register-container {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    .register-card {
+        border-radius: 16px;
+    }
+
+    .register-header {
+        padding: 35px 25px 25px;
+    }
+
+    .register-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .register-header p {
+        font-size: 0.9rem;
+    }
+
+    .register-form {
+        padding: 25px;
+    }
+
+    .form-section {
+        margin-bottom: 20px;
+    }
+
+    .section-title {
+        font-size: 0.85rem;
+        margin-bottom: 14px;
+    }
+
+    .form-field {
+        margin-bottom: 16px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+        padding: 12px 14px;
+        font-size: 16px;
+        min-height: 44px;
+        border-radius: 8px;
+    }
+
+    .form-field label {
+        font-size: 0.85rem;
+        top: 12px;
+        left: 14px;
+    }
+
+    .form-field input:focus + label,
+    .form-field input:not(:placeholder-shown) + label,
+    .form-field select:focus + label {
+        top: -8px;
+        left: 12px;
+        font-size: 0.7rem;
+    }
+
+    .form-row {
+        gap: 14px;
+    }
+
+    .register-btn {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .register-container {
+        width: 100%;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .register-card {
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .register-header {
+        padding: 25px 15px 15px;
+    }
+
+    .register-header h1 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+    }
+
+    .register-header p {
+        font-size: 0.85rem;
+    }
+
+    .register-form {
+        padding: 15px;
+    }
+
+    .form-section {
+        margin-bottom: 15px;
+    }
+
+    .section-title {
+        font-size: 0.75rem;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+    }
+
+    .form-field {
+        position: relative;
+        margin-bottom: 15px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+        width: 100%;
+        padding: 11px 12px;
+        font-size: 16px;
+        min-height: 44px;
+        border-radius: 6px;
+        border: 2px solid #e8ecf1;
+        box-sizing: border-box;
+        color: #495057;
+        background: #ffffff;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+        padding-top: 18px;
+        padding-bottom: 6px;
+    }
+
+    .form-field label {
+        position: absolute;
+        top: 11px;
+        left: 12px;
+        font-size: 0.8rem;
+        color: #95a3b3;
+        background: #ffffff;
+        padding: 0 4px;
+        pointer-events: none;
+        transition: all 0.3s ease;
+        z-index: 1;
+    }
+
+    .form-field input:focus + label,
+    .form-field input:not(:placeholder-shown) + label,
+    .form-field select:focus + label,
+    .form-field textarea:focus + label {
+        top: -6px;
+        left: 10px;
+        font-size: 0.65rem;
+        color: #1e3c72;
+        font-weight: 600;
+        background: #ffffff;
+        padding: 0 2px;
+    }
+
+    .form-field input::placeholder {
+        font-size: 0.9rem;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+        outline: none;
+        border-color: #1e3c72;
+        box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .register-btn {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        margin-top: 8px;
+    }
+
+    .flex-1 {
+        flex: 1;
+    }
+}
+
+/* Large Desktop (1440px and above) */
+@media (min-width: 1440px) {
+    .register-box {
+        width: 100%;
+        max-width: 500px;
+    }
+}
+
+/* ===== REGISTER ANIMATIONS ===== */
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-3px); }
+    20%, 40%, 60%, 80% { transform: translateX(3px); }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(127, 179, 255, 0.3), inset 0 0 5px rgba(127, 179, 255, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(127, 179, 255, 0.6), inset 0 0 10px rgba(127, 179, 255, 0.2);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    60% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Apply animations to register page */
+
+/* Body background animation */
+body {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Register box entrance */
+.register-box {
+    animation: scaleUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.register-box:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transform: translateY(-5px);
+}
+
+/* Heading animation */
+.register-box h2 {
+    animation: slideInDown 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Input groups with stagger animation */
+.input-group {
+    animation: slideInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.input-group:nth-child(1) { animation-delay: 0.15s; }
+.input-group:nth-child(2) { animation-delay: 0.2s; }
+.input-group:nth-child(3) { animation-delay: 0.25s; }
+.input-group:nth-child(4) { animation-delay: 0.3s; }
+.input-group:nth-child(5) { animation-delay: 0.35s; }
+.input-group:nth-child(6) { animation-delay: 0.4s; }
+.input-group:nth-child(7) { animation-delay: 0.45s; }
+
+/* Input focus animation */
+.input-group input:focus {
+    animation: glow 0.6s ease-in-out;
+}
+
+/* Input label animation */
+.input-group label {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.input-group input:focus + label {
+    animation: slideInLeft 0.3s ease-out;
+}
+
+/* Button animation */
+button {
+    animation: slideInUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    animation: none;
+}
+
+button:active {
+    transform: translateY(0) !important;
+}
+
+button.loading {
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+button.loading::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Footer text animation */
+.footer-text {
+    animation: fadeInScale 0.5s ease-out 0.6s both;
+}
+
+.footer-text a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.footer-text a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #7fb3ff;
+    transition: width 0.3s ease;
+}
+
+.footer-text a:hover::after {
+    width: 100%;
+}
+
+/* Error message animation */
+#error {
+    animation: slideInDown 0.4s ease-out, shake 0.5s ease-in-out 0.4s;
+    color: #ff6b6b;
+    font-size: 14px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+#error.hidden {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* Toggle icon animation */
+.toggle {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.toggle:hover {
+    transform: scale(1.1);
+    color: #ffffff;
+}
+
+.toggle:active {
+    transform: scale(0.9);
+}
+
+/* Input field smooth transition */
+.input-group input {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.input-group input:hover {
+    border-color: rgba(127, 179, 255, 0.5);
+}
+
+/* Smooth page transitions */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}

@@ -1,0 +1,42 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": "auth != null",
+    "admins": {
+      "$adminId": {
+        ".read": "auth != null",
+        ".write": "root.child('admins').child(auth.uid).child('role').val() === 'superadmin' || auth.uid === $adminId"
+      }
+    },
+    "students": {
+      ".read": true,
+      "$studentId": {
+        ".read": true,
+        ".write": "auth == null || root.child('admins').child(auth.uid).child('role').val() === 'superadmin' || (auth != null && root.child('admins').child(auth.uid).child('department').val() === newData.child('department').val() && root.child('admins').child(auth.uid).child('year').val() === newData.child('year').val())"
+      }
+    },
+    "deviceBinding": {
+      "$deviceId": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "attendance": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "activity": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".indexOn": ["timestamp"]
+    },
+    "projects": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "tasks": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}

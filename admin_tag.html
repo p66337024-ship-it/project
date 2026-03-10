@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="admin_dashboard.css">
+    <link rel="stylesheet" href="ui-polish.css">
+    <link rel="stylesheet" href="ui-modern.css">
+    <link rel="stylesheet" href="bw-theme.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-graduation-cap"></i> AMS</h3>
+                <p>Admin Panel</p>
+                <div id="adminInfoDisplay" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; color: #ccc;">
+                    <div id="adminDeptDisplay"></div>
+                    <div id="adminYearDisplay"></div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </li>
+                <li class="menu-item" data-page="students">
+                    <i class="fas fa-users"></i> Students
+                </li>
+                <li class="menu-item" data-page="attendance">
+                    <i class="fas fa-calendar-check"></i> Attendance
+                </li>
+                <li class="menu-item" data-page="reports">
+                    <i class="fas fa-file-export"></i> Reports
+                </li>
+                <li class="menu-item" data-page="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn" id="generateOtpBtn">
+                        <i class="fas fa-key"></i> Generate OTP
+                    </button>
+                    <button class="header-btn primary" id="addUserBtn" onclick="openAddUserModal()">
+                        <i class="fas fa-plus"></i> Add User
+                    </button>
+                    <button class="header-btn profile" id="profileBtn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="header-btn logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboardPage">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Students</h3>
+                            <p id="totalStudents">0</p>
+                            <span class="stat-change">Active</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Present Today</h3>
+                            <p id="presentToday">0</p>
+                            <span class="stat-change positive">+5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-times"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Absent Today</h3>
+                            <p id="absentToday">0</p>
+                            <span class="stat-change negative">-2%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Attendance Rate</h3>
+                            <p id="attendanceRate">0%</p>
+                            <span class="stat-change positive">+3%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Today's Attendance</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="attendanceChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Weekly Trends</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <div class="activity-item">
+                            <i class="fas fa-info-circle"></i>
+                            <div class="activity-content">
+                                <p>Dashboard initialized</p>
+                                <span class="activity-time">Just now</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Attendance Details -->
+                <div class="today-attendance" id="todayAttendanceDetails" style="margin-top:20px;">
+                    <h3>Today's Attendance Details</h3>
+                    <div class="attendance-details-grid">
+                        <div class="attendance-column">
+                            <div class="column-header">
+                                <h4>Present (<span id="presentTodayCountDisplay">0</span>)</h4>
+                            </div>
+                            <ul id="presentTodayList" class="attendance-list">
+                                <li class="no-data">No records</li>
+                            </ul>
+                        </div>
+                        <div class="attendance-column">
+                            <div class="column-header">
+                                <h4>Absent (<span id="absentTodayCountDisplay">0</span>)</h4>
+                            </div>
+                            <ul id="absentTodayList" class="attendance-list">
+                                <li class="no-data">No records</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Page -->
+            <div class="page" id="studentsPage">
+                <div class="page-header">
+                    <h2>Student Management</h2>
+                    <div class="page-actions">
+                        <button class="btn-secondary" id="exportStudentsBtn">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filters-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchStudents" placeholder="Search students...">
+                    </div>
+                    <div class="filters">
+                        <select id="departmentFilter">
+                            <option value="">All Departments</option>
+                        </select>
+                        <select id="yearFilter">
+                            <option value="">All Years</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="data-table">
+                    <div class="table-wrap">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Roll No</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr>
+                                <td colspan="7" class="no-data">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Page -->
+            <div class="page" id="attendancePage">
+                <div class="page-header">
+                    <h2>Attendance Management</h2>
+                    <div class="page-actions">
+                        <button class="btn-secondary" id="exportAttendanceBtn">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                        <input type="date" id="attendanceDate" class="date-input">
+                            <div class="button-group" style="display:inline-block; margin-left:10px;">
+                                <button type="button" class="btn btn-secondary" id="markWorkingDayBtn" onclick="markAsWorkingDay()"><i class="fas fa-briefcase"></i>Working Day</button>
+                                <button type="button" class="btn btn-secondary" id="markHolidayBtn" onclick="markAsHoliday()"><i class="fas fa-umbrella-beach"></i>Holiday</button>
+                            </div>
+                            <p class="section-description" id="attendanceStatusText"></p>
+                        </div>
+                    </div>
+
+                <div class="attendance-overview">
+                    <div class="overview-card">
+                        <h3>Today's Summary</h3>
+                        <div class="summary-stats">
+                            <div class="summary-item">
+                                <span class="label">Total Students:</span>
+                                <span class="value" id="attendanceTotalStudents">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Present:</span>
+                                <span class="value present" id="attendancePresent">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Absent:</span>
+                                <span class="value absent" id="attendanceAbsent">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Percentage:</span>
+                                <span class="value" id="attendancePercentage">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-table">
+                    <div class="table-wrap">
+                    <table id="attendanceTable">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll No</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <tr>
+                                <td colspan="4" class="no-data">Select a date to view attendance</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+
+                <!-- Attendance Analytics Section -->
+                <div class="analytics-section" style="margin-top: 40px;">
+                    <div class="page-header">
+                        <h3>Attendance Analytics</h3>
+                        <button class="btn-secondary" id="toggleAnalyticsBtn" style="margin-left: auto;">
+                            <i class="fas fa-chart-bar"></i> Show Analytics
+                        </button>
+                    </div>
+
+                    <div id="analyticsContainer" style="display: none;">
+                        <div class="charts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 20px; margin-top: 20px;">
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>Attendance by Department</h3>
+                                </div>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="deptChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>Attendance by Year</h3>
+                                </div>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="yearChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>Attendance Rate by Department (%)</h3>
+                                </div>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="deptRateChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>Attendance Rate by Year (%)</h3>
+                                </div>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="yearRateChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div class="page" id="reportsPage">
+                <div class="page-header">
+                    <h2>Reports & Analytics</h2>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Student Report</h3>
+                        <p>Complete student information</p>
+                        <button class="btn-primary" onclick="generateStudentReport()">
+                            <i class="fas fa-download"></i> Generate
+                        </button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3>Attendance Report</h3>
+                        <p>Detailed attendance records</p>
+                        <button class="btn-primary" onclick="generateAttendanceReport()">
+                            <i class="fas fa-download"></i> Generate
+                        </button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Analytics Report</h3>
+                        <p>Performance metrics</p>
+                        <button class="btn-primary" onclick="generateAnalyticsReport()">
+                            <i class="fas fa-download"></i> Generate
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="settingsPage">
+                <div class="page-header">
+                    <h2>System Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-key"></i> OTP Settings</h3>
+                        <div class="setting-item">
+                            <label>OTP Length:</label>
+                            <input type="number" id="otpLength" value="6" min="4" max="8">
+                        </div>
+                        <div class="setting-item">
+                            <label>Validity (minutes):</label>
+                            <input type="number" id="otpValidity" value="3" min="1" max="60">
+                        </div>
+                        <button class="btn-primary" onclick="saveOTPSettings()">Save Settings</button>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-database"></i> Data Management</h3>
+                        <button class="btn-warning" onclick="backupData()">
+                            <i class="fas fa-download"></i> Backup Data
+                        </button>
+                        <button class="btn-danger" onclick="clearOldData()">
+                            <i class="fas fa-trash"></i> Clear Old Records
+                        </button>
+                        <button class="btn-danger" style="margin-left:8px; background:#b22222;" onclick="resetAttendanceCounts()">
+                            <i class="fas fa-undo"></i> Reset Attendance Counts
+                        </button>
+                    </div>
+                    <div class="settings-card">
+                        <h3><i class="fas fa-graduation-cap"></i> Bulk Year Update</h3>
+                        <p class="section-description">Update all students' year automatically (e.g., promote 2nd year to 3rd year)</p>
+                        <div class="setting-item">
+                            <label>From Year:</label>
+                            <select id="bulkYearFromSelect">
+                                <option value="">Select Year</option>
+                                <option value="1st">1st Year</option>
+                                <option value="2nd">2nd Year</option>
+                                <option value="3rd">3rd Year</option>
+                                <option value="4th">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>To Year:</label>
+                            <select id="bulkYearToSelect">
+                                <option value="">Select Year</option>
+                                <option value="1st">1st Year</option>
+                                <option value="2nd">2nd Year</option>
+                                <option value="3rd">3rd Year</option>
+                                <option value="4th">4th Year</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn-success" id="bulkYearUpdateBtn" onclick="bulkUpdateStudentYears()">
+                            <i class="fas fa-exchange-alt"></i> Update Years
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Welcome modal shown once on first run -->
+<div id="welcomeModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Welcome!</h2>
+            <button class="close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Welcome to the Attendance Tag interface. Select a date, manage working days/holidays and track attendance from here.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" id="welcomeModalCloseBtn">Got it</button>
+        </div>
+    </div>
+</div>
+
+<div id="otpModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeOtpModal">&times;</span>
+            <h2>Generated OTP</h2>
+            <div class="otp-display">
+                <div class="otp-code" id="generatedOtp">000000</div>
+                <p class="otp-info">Share this OTP with students for attendance marking</p>
+                <p class="otp-timer">Expires in <span id="otpTimer">3</span> minutes</p>
+                <button class="btn-secondary" id="regenerateOtpBtn">Generate New OTP</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeAddUserModal" onclick="closeModal()">&times;</span>
+            <h2>Add New User</h2>
+            <div class="user-type-selection">
+                <button class="user-type-btn" id="addStudentTypeBtn" onclick="openAddStudentModal()">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Add Student</span>
+                </button>
+                <button class="user-type-btn" id="addAdminTypeBtn" onclick="openAddAdminModal()">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Add Admin</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" id="closeAddStudentModal" onclick="closeAddStudentModal()">&times;</span>
+            <h2>Add New Student</h2>
+            <p class="modal-subtitle">Enter student details. Fields marked with * are required.</p>
+            <form id="addStudentForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">Full Name *</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentRollNo">Roll Number *</label>
+                        <input type="text" id="studentRollNo" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentRegNo">Register Number *</label>
+                        <input type="text" id="studentRegNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentEmail">Email *</label>
+                        <input type="email" id="studentEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentDepartment">Department *</label>
+                        <input type="text" id="studentDepartment" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentYear">Year *</label>
+                        <input type="text" id="studentYear" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentPhone">Phone Number</label>
+                        <input type="tel" id="studentPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentDob">Date of Birth</label>
+                        <input type="date" id="studentDob">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentBloodGroup">Blood Group</label>
+                        <select id="studentBloodGroup">
+                            <option value="">Select</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeAddStudentModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="addAdminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeAddAdminModal" onclick="closeAddAdminModal()">&times;</span>
+            <h2>Add New Admin</h2>
+            <p class="modal-subtitle">Create an admin and assign department & year so they see only relevant students.</p>
+            <form id="addAdminForm" class="modal-form">
+                <div class="form-group">
+                    <label for="adminEmail">Email *</label>
+                    <input type="email" id="adminEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password *</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminDepartment">Department *</label>
+                    <input type="text" id="adminDepartment" placeholder="e.g., CSE, ECE" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminYear">Year *</label>
+                    <input type="text" id="adminYear" placeholder="e.g., 1st, 2nd, 3rd, 4th" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminCode">Admin Code *</label>
+                    <input type="text" id="adminCode" placeholder="Enter admin code" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeAddAdminModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Attendance Modal -->
+    <div id="editAttendanceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeEditAttendanceModal" onclick="closeModal('editAttendanceModal')">&times;</span>
+            <h2>Edit Attendance</h2>
+            <form id="editAttendanceForm" class="modal-form">
+                <input type="hidden" id="editAttendanceId">
+                <input type="hidden" id="editAttendanceDate">
+                <input type="hidden" id="editAttendanceRollNo">
+                <div class="form-group">
+                    <label for="editAttendanceStudentName">Student Name:</label>
+                    <input type="text" id="editAttendanceStudentName" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="editAttendanceRoll">Roll No:</label>
+                    <input type="text" id="editAttendanceRoll" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="editAttendanceStatus">Status:</label>
+                    <select id="editAttendanceStatus" required>
+                        <option value="present">Present</option>
+                        <option value="absent">Absent</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editAttendanceTime">Time (for Present):</label>
+                    <input type="time" id="editAttendanceTime">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('editAttendanceModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Attendance</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeProfileModal" onclick="closeModal()">&times;</span>
+            <div class="profile-header">
+                <div class="avatar" id="profileAvatar">A</div>
+                <div class="profile-meta">
+                    <h2>Admin Profile</h2>
+                    <p class="modal-subtitle">Your account details and assigned department/year.</p>
+                </div>
+            </div>
+            <form id="profileForm" class="modal-form profile-grid">
+                <div class="form-group">
+                    <label for="profileName">Name</label>
+                    <input type="text" id="profileName" required>
+                </div>
+                <div class="form-group">
+                    <label for="profileEmail">Email</label>
+                    <input type="email" id="profileEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="profilePhone">Phone</label>
+                    <input type="tel" id="profilePhone">
+                </div>
+                <div class="form-group">
+                    <label for="profileDepartment">Department</label>
+                    <input type="text" id="profileDepartment">
+                </div>
+                <div class="form-group">
+                    <label for="profileYear">Year</label>
+                    <input type="text" id="profileYear">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="editStudentModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" id="closeEditStudentModal" onclick="closeEditStudentModal()">&times;</span>
+            <h2>Edit Student</h2>
+            <form id="editStudentForm">
+                <input type="hidden" id="editStudentId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editStudentName">Full Name *</label>
+                        <input type="text" id="editStudentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStudentRollNo">Roll Number *</label>
+                        <input type="text" id="editStudentRollNo" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editStudentRegNo">Register Number *</label>
+                        <input type="text" id="editStudentRegNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStudentEmail">Email *</label>
+                        <input type="email" id="editStudentEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editStudentDepartment">Department *</label>
+                        <input type="text" id="editStudentDepartment" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStudentYear">Year *</label>
+                        <input type="text" id="editStudentYear" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editStudentPhone">Phone Number</label>
+                        <input type="tel" id="editStudentPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="editStudentDob">Date of Birth</label>
+                        <input type="date" id="editStudentDob">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editStudentBloodGroup">Blood Group</label>
+                        <select id="editStudentBloodGroup">
+                            <option value="">Select</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEditStudentModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="viewStudentModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" id="closeViewStudentModal" onclick="closeViewStudentModal()">&times;</span>
+            <h2>Student Details</h2>
+            <div class="student-details-view">
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label>Name</label>
+                        <p id="viewStudentName">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Roll Number</label>
+                        <p id="viewStudentRollNo">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Register Number</label>
+                        <p id="viewStudentRegNo">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Email</label>
+                        <p id="viewStudentEmail">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Department</label>
+                        <p id="viewStudentDepartment">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Year</label>
+                        <p id="viewStudentYear">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Phone Number</label>
+                        <p id="viewStudentPhone">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Date of Birth</label>
+                        <p id="viewStudentDob">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Blood Group</label>
+                        <p id="viewStudentBloodGroup">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Status</label>
+                        <p id="viewStudentStatus">-</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Registered Date</label>
+                        <p id="viewStudentCreatedAt">-</p>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeViewStudentModal()">Close</button>
+                    <button type="button" class="btn-primary" onclick="editStudentFromView()">Edit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <span id="notificationIcon"><i class="fas fa-info-circle"></i></span>
+            <span id="notificationMessage">Notification message</span>
+            <button id="closeNotification">&times;</button>
+        </div>
+    </div>
+
+    <script src="admin_dashboard.js" type="module"></script>
+</body>
+</html>

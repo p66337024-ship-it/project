@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content="0;url=/auth.html?tab=register">
+  <title>Redirecting…</title>
+  <link rel="stylesheet" href="bw-theme.css">
+  <script>
+    // Better redirect (prevents adding history entry)
+    try { location.replace('/auth.html?tab=register'); }
+    catch(e) { location.href = '/auth.html?tab=register'; }
+  </script>
+</head>
+<body>
+  <p>Redirecting to <a href="/auth.html?tab=register">registration page</a>…</p>
+</body>
+</html>

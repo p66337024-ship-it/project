@@ -1,0 +1,84 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null"
+      }
+    },
+    "admins": {
+      ".read": "auth != null",
+      // only users with smtec.ac.in addresses can modify admin records
+      ".write": "auth != null && auth.token.email.matches('^[^@\\s]+@smtec\\.ac\\.in$')"
+    },
+    "students": {
+      ".read": true,
+      ".write": true
+    },
+    "attendance": {
+      "sessions": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      },
+      "sessionRecords": {
+        "$token": {
+          "$studentUid": {
+            ".read": "auth != null && (auth.uid === $studentUid || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+            ".write": "auth != null"
+          }
+        }
+      },
+      "devices": {
+        "$deviceId": {
+          ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || data.child('uid').val() === auth.uid)",
+          ".write": "auth != null"
+        }
+      },
+      "deviceStudentMarks": {
+        "$date": {
+          "$deviceId": {
+            "$studentUid": {
+              ".read": "auth != null && (auth.uid === $studentUid || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+              ".write": "auth != null"
+            }
+          }
+        }
+      },
+      "adminDeviceMarks": {
+        "$date": {
+          "$adminEmail": {
+            "$deviceId": {
+              ".read": "auth != null",
+              ".write": "auth != null"
+            }
+          }
+        }
+      },
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "activity": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".indexOn": ["timestamp"]
+    },
+    "currentOTP": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "adminSettings": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "projects": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "tasks": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    ".read": false,
+    ".write": false
+  }
+}

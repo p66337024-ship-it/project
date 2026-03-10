@@ -1,0 +1,1144 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+    background: #FAFAFA;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated background circles */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    right: -50%;
+    width: 100vh;
+    height: 100vh;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+    animation: float 20s ease-in-out infinite;
+    z-index: 0;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -50%;
+    left: -50%;
+    width: 100vh;
+    height: 100vh;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.03) 0%, transparent 70%);
+    animation: float 25s ease-in-out infinite reverse;
+    z-index: 0;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, 30px); }
+}
+
+/* Auth Container */
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-card {
+    background: #FFFFFF;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #E5E7EB;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.auth-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(-8px);
+}
+
+/* Header */
+.auth-header {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    color: white;
+    padding: 50px 30px 35px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.auth-header::after {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    left: -50%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.auth-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.5px;
+}
+
+.auth-header p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.3px;
+}
+
+/* Tabs */
+.auth-tabs {
+    display: flex;
+    background: #F3F4F6;
+    border-bottom: 2px solid #E5E7EB;
+    gap: 0;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 16px 20px;
+    border: none;
+    background: transparent;
+    color: #6B7280;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+.tab-btn:hover {
+    color: #2563EB;
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.tab-btn.active {
+    color: #2563EB;
+    background: white;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #2563EB;
+    animation: expandWidth 0.4s ease-out;
+}
+
+@keyframes expandWidth {
+    from {
+        width: 0;
+        left: 50%;
+    }
+    to {
+        width: 100%;
+        left: 0;
+    }
+}
+
+/* Forms */
+.auth-form {
+    padding: 35px;
+    animation: fadeInScale 0.5s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.auth-form h2 {
+    color: #111827;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+    text-align: left;
+    animation: slideInRight 0.6s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Login Type Selector */
+.login-type-selector {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    padding: 18px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.03) 0%, rgba(37, 99, 235, 0.02) 100%);
+    border-radius: 14px;
+    border: 2px solid #E5E7EB;
+}
+
+.radio-label {
+    position: relative;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #4B5563;
+    font-weight: 600;
+    padding: 12px 16px;
+    background: #FFFFFF;
+    border: 2px solid #E5E7EB;
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.radio-label:hover {
+    background: #FFFFFF;
+    border-color: #2563EB;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    transform: translateY(-1px);
+}
+
+.radio-label input[type="radio"] {
+    display: none;
+}
+
+.radio-custom {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid #D1D5DB;
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+}
+
+.radio-label:hover .radio-custom {
+    border-color: #2563EB;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom {
+    border-color: #2563EB;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    transform: scale(1.12);
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.6); }
+    60% { transform: scale(1.25); }
+    100% { transform: scale(1.12); }
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: checkmark 0.3s ease-out;
+}
+
+.radio-label input[type="radio"]:checked ~ text {
+    color: #1e3c72;
+    font-weight: 700;
+}
+
+.radio-label:has(input[type="radio"]:checked) {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%);
+    border-color: #2563EB;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.2);
+    color: #2563EB;
+}
+
+@keyframes checkmark {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Form Field - Floating Label Pattern */
+.form-field {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #E5E7EB;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: #111827;
+    background: #FFFFFF;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+}
+
+.form-field input:hover,
+.form-field select:hover,
+.form-field textarea:hover {
+    border-color: #D1D5DB;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08), 0 0 8px rgba(37, 99, 235, 0.15);
+    background: #FFFFFF;
+}
+
+.form-field label {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    color: #4B5563;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: #FFFFFF;
+    padding: 0 4px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    z-index: 1;
+}
+
+.form-field input:focus + label,
+.form-field input:not(:placeholder-shown) + label,
+.form-field select:focus + label,
+.form-field select:not(:has(option:first-child:checked)) + label,
+.form-field.filled label {
+    top: -10px;
+    left: 14px;
+    font-size: 0.75rem;
+    color: #2563EB;
+    background: white;
+    font-weight: 600;
+    padding: 0 4px;
+}
+
+/* Input Groups (keep for backward compatibility) */
+.input-group {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #E5E7EB;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: #111827;
+    background: #FFFFFF;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.input-group input:hover {
+    border-color: #D1D5DB;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.input-group input:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08), 0 0 8px rgba(37, 99, 235, 0.15);
+    background: #FFFFFF;
+}
+
+.input-group label {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    color: #4B5563;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: #FFFFFF;
+    padding: 0 4px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    z-index: 1;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -10px;
+    left: 14px;
+    font-size: 0.75rem;
+    color: #2563EB;
+    background: white;
+    font-weight: 600;
+}
+
+.toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.toggle:hover {
+    opacity: 1;
+}
+
+/* Error Messages */
+.error-message {
+    color: #EF4444;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Auth Button */
+.auth-btn {
+    width: 100%;
+    padding: 14px 20px;
+    background: #2563EB;
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25), 0 0 1px rgba(255, 255, 255, 0.3) inset;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.auth-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.auth-btn:hover::before {
+    left: 100%;
+}
+
+.auth-btn:hover {
+    background: #1D4ED8;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.3), 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+.auth-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.auth-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    background: #9CA3AF;
+}
+
+.auth-btn.loading {
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+.auth-btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.auth-btn:focus {
+    outline: 2px solid rgba(37, 99, 235, 0.5);
+    outline-offset: 2px;
+}
+
+/* Footer */
+.auth-footer {
+    background: #F9FAFB;
+    padding: 20px 30px;
+    text-align: center;
+    border-top: 1px solid #E5E7EB;
+}
+
+.auth-footer p {
+    color: #6B7280;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Responsive Design */
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+    .auth-container {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .auth-card {
+        border-radius: 16px;
+    }
+
+    .auth-header {
+        padding: 35px 25px 25px;
+    }
+
+    .auth-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .auth-header p {
+        font-size: 0.95rem;
+    }
+
+    .auth-form {
+        padding: 25px;
+    }
+
+    .auth-form h2 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+
+    .form-field,
+    .input-group {
+        margin-bottom: 18px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea,
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+        padding: 12px 14px;
+        font-size: 16px;
+        min-height: 44px;
+        border-radius: 8px;
+    }
+
+    .form-field label,
+    .input-group label {
+        font-size: 0.85rem;
+        top: 12px;
+        left: 14px;
+    }
+
+    .form-field input:focus + label,
+    .form-field input:not(:placeholder-shown) + label,
+    .form-field select:focus + label,
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+        top: -8px;
+        left: 12px;
+        font-size: 0.7rem;
+    }
+
+    .auth-btn {
+        padding: 14px 24px;
+        font-size: 1rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .login-type-selector {
+        flex-direction: row;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .radio-label {
+        font-size: 0.95rem;
+        flex: 1;
+        min-width: 120px;
+        padding: 12px 16px;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .auth-container {
+        max-width: 100%;
+        padding: 0;
+        animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .auth-card {
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .auth-header {
+        padding: 25px 15px 15px;
+    }
+
+    .auth-header h1 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+    }
+
+    .auth-header p {
+        font-size: 0.85rem;
+    }
+
+    .auth-tabs {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .tab-btn {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    .auth-form {
+        padding: 15px;
+    }
+
+    .auth-form h2 {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+
+    .form-field,
+    .input-group {
+        position: relative;
+        margin-bottom: 16px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea,
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+        width: 100%;
+        padding: 11px 12px;
+        font-size: 16px;
+        min-height: 44px;
+        border-radius: 6px;
+        border: 2px solid #E5E7EB;
+        box-sizing: border-box;
+    }
+
+    .form-field label,
+    .input-group label {
+        position: absolute;
+        top: 11px;
+        left: 12px;
+        font-size: 0.8rem;
+        color: #6B7280;
+        background: #FFFFFF;
+        padding: 0 4px;
+        pointer-events: none;
+        transition: all 0.3s ease;
+        z-index: 1;
+    }
+
+    .form-field input:focus,
+    .form-field input:not(:placeholder-shown),
+    .form-field select:focus,
+    .form-field textarea:focus,
+    .input-group input:focus,
+    .input-group input:not(:placeholder-shown) {
+        padding-top: 18px;
+        padding-bottom: 6px;
+        border-color: #2563EB;
+    }
+
+    .form-field input:focus + label,
+    .form-field input:not(:placeholder-shown) + label,
+    .form-field select:focus + label,
+    .form-field textarea:focus + label,
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+        top: -6px;
+        left: 10px;
+        font-size: 0.65rem;
+        color: #2563EB;
+        font-weight: 600;
+        background: #FFFFFF;
+        padding: 0 2px;
+    }
+
+    .auth-btn {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        margin-top: 10px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .login-type-selector {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    .radio-custom {
+        width: 20px;
+        height: 20px;
+    }
+
+    .radio-label {
+        font-size: 0.95rem;
+        flex: 1;
+        min-width: auto;
+        width: 100%;
+        padding: 16px 18px;
+        justify-content: flex-start;
+        border-radius: 8px;
+    }
+
+    .auth-footer {
+        padding: 15px;
+    }
+
+    .auth-footer p {
+        font-size: 0.8rem;
+    }
+
+    .toggle {
+        right: 12px;
+        font-size: 1rem;
+    }
+}
+
+/* Large Desktop (1440px and above) */
+@media (min-width: 1440px) {
+    .auth-container {
+        max-width: 500px;
+    }
+}
+
+/* Animations */
+.auth-form {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ENHANCED AUTH ANIMATIONS ===== */
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-1deg); }
+    75% { transform: rotate(1deg); }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3), inset 0 0 5px rgba(0, 123, 255, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(0, 123, 255, 0.6), inset 0 0 10px rgba(0, 123, 255, 0.2);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    10%, 30% { transform: scale(0.95); }
+    20%, 50%, 80% { transform: scale(1); }
+    40%, 60%, 100% { transform: scale(1.05); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Apply animations to auth elements */
+
+/* Input fields with focus animation */
+.input-group input {
+    position: relative;
+}
+
+.input-group input:focus {
+    animation: glow 0.6s ease-in-out;
+}
+
+/* Form inputs entrance animation */
+.input-group {
+    animation: slideInUp 0.4s ease-out backwards;
+}
+
+.input-group:nth-child(1) { animation-delay: 0.1s; }
+.input-group:nth-child(2) { animation-delay: 0.15s; }
+.input-group:nth-child(3) { animation-delay: 0.2s; }
+.input-group:nth-child(4) { animation-delay: 0.25s; }
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Error messages with shake animation */
+.error-message {
+    animation: slideDown 0.4s ease-out, shake 0.5s ease-in-out 0.4s;
+}
+
+/* Success message */
+.success-message {
+    color: #28a745;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 500;
+    animation: slideDown 0.4s ease-out, pulse 2s ease-in-out 0.4s;
+}
+
+/* Auth button with enhanced animations */
+.auth-btn {
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.auth-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.auth-btn.loading {
+    animation: none;
+    pointer-events: none;
+}
+
+.auth-btn.loading::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    margin-top: -9px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Form container animation */
+.auth-form {
+    animation: scaleUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Tabs animation */
+.tab-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.tab-btn::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #007bff;
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tab-btn:hover::before {
+    width: 100%;
+}
+
+.tab-btn.active::before {
+    width: 100%;
+}
+
+/* Login type selector animation */
+.login-type-selector {
+    animation: slideInUp 0.5s ease-out;
+}
+
+.radio-label {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.radio-label:hover {
+    transform: translateY(-2px);
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom {
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    60% { transform: scale(1.15); }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Header animation */
+.auth-header {
+    animation: slideDown 0.4s ease-out;
+}
+
+.auth-header h1 {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.auth-header p {
+    animation: fadeIn 0.6s ease-out 0.2s both;
+}
+
+/* Card entrance */
+.auth-card {
+    animation: scaleUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Footer animation */
+.auth-footer {
+    animation: slideUp 0.4s ease-out 0.2s both;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover effect on footer links */
+.auth-footer a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.auth-footer a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #007bff;
+    transition: width 0.3s ease;
+}
+
+.auth-footer a:hover::after {
+    width: 100%;
+}
+
+/* Toggle password icon animation */
+.toggle {
+    transition: all 0.3s ease;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.toggle:active {
+    transform: translateY(-50%) scale(0.9);
+}
+
+/* Smooth transitions for form groups */
+.form-row {
+    animation: slideInUp 0.4s ease-out;
+}
+
+/* Input label animation on focus */
+.input-group label {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Enhance disabled state animation */
+.auth-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Smooth page transitions */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}

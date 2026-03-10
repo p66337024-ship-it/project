@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Attendance Flow Test Harness</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ui-polish.css">
+  <link rel="stylesheet" href="ui-modern.css">
+  <link rel="stylesheet" href="bw-theme.css">
+</head>
+<body>
+  <h1>Attendance Flow Test Harness</h1>
+  <div class="box" id="adminBox">
+    <h2>Admin (sign-in required)</h2>
+    <label>Email</label>
+    <input id="adminEmail" type="text" placeholder="admin@example.com" />
+    <label>Password</label>
+    <input id="adminPass" type="password" placeholder="password" />
+    <div style="margin-top:8px">
+      <button id="adminSignInBtn">Sign in as Admin</button>
+      <button id="adminSignOutBtn">Sign out</button>
+    </div>
+    <hr />
+    <div class="row">
+      <div class="col">
+        <label>OTP length</label>
+        <input id="otpLength" type="number" value="6" />
+      </div>
+      <div class="col">
+        <label>Validity (minutes)</label>
+        <input id="otpValidity" type="number" value="3" />
+      </div>
+    </div>
+    <div style="margin-top:8px">
+      <button id="generateOtpBtn">Generate OTP</button>
+    </div>
+    <div style="margin-top:8px">
+      <strong>Last generated OTP (DB):</strong> <span id="lastOtp">-</span>
+    </div>
+  </div>
+
+  <div class="box" id="studentBox">
+    <h2>Student</h2>
+    <label>Student Email (optional)</label>
+    <input id="studentEmail" type="text" placeholder="student@example.com" />
+    <label>Password (optional)</label>
+    <input id="studentPass" type="password" placeholder="password" />
+    <div style="margin-top:8px">
+      <button id="studentSignInBtn">Sign in (email/password)</button>
+      <button id="studentAnonBtn">Sign in Anonymously</button>
+    </div>
+    <hr />
+    <label>Forced test IP (for WiFi validation)</label>
+    <input id="forcedIp" type="text" placeholder="223.185.26.86" />
+    <div style="margin-top:8px">
+      <button id="setIpBtn">Set forced IP</button>
+      <button id="clearIpBtn">Clear forced IP</button>
+    </div>
+    <hr />
+    <div>
+      <label>Auto-mark when OTP arrives</label>
+      <input id="autoMark" type="checkbox" />
+    </div>
+    <div style="margin-top:8px">
+      <strong>Observed OTP:</strong> <span id="observedOtp">-</span>
+    </div>
+    <div style="margin-top:8px">
+      <button id="manualMarkBtn">Manual mark using observed OTP</button>
+    </div>
+    <div style="margin-top:8px">
+      <strong>Result:</strong>
+      <pre id="resultArea">idle</pre>
+    </div>
+  </div>
+
+  <script type="module" src="./test_harness.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+{
+  "app": {
+    "name": "Attendance Management System",
+    "version": "1.0.0",
+    "description": "Complete attendance tracking system with student registration, admin dashboard, and real-time Firebase integration"
+  },
+
+  "firebase": {
+    "apiKey": "AIzaSyA7CjJb3SpL6Lcf0KKil6vMcdDIrUvuZ60",
+    "authDomain": "the-final-8602e.firebaseapp.com",
+    "projectId": "the-final-8602e",
+    "storageBucket": "the-final-8602e.firebasestorage.app",
+    "messagingSenderId": "219785573543",
+    "appId": "1:219785573543:web:30d21a7fbdfe6eec025782"
+  },
+
+  "database": {
+    "paths": {
+      "students": "students",
+      "admins": "admins",
+      "attendance": "attendance",
+      "devices": "devices",
+      "departments": "departments",
+      "tags": "tags"
+    }
+  },
+
+  "routes": {
+    "landing": "index.html",
+    "auth": "auth.html",
+    "register": "register.html",
+    "adminDashboard": "admin_dashboard.html",
+    "studentDashboard": "student_dashboard.html",
+    "developerDashboard": "developer_dashboard.html",
+    "createAdmin": "create_admin.html"
+  },
+
+  "features": {
+    "deviceBinding": true,
+    "ipDetection": true,
+    "qrScanning": true,
+    "exportReport": true,
+    "darkTheme": true,
+    "multiLanguage": true,
+    "notifications": true
+  },
+
+  "limits": {
+    "maxDevicesPerUser": 3,
+    "maxAdminsCreate": 100,
+    "maxStudentsImport": 1000,
+    "sessionTimeout": 86400000,
+    "passwordMinLength": 6,
+    "otpExpiryTime": 600000
+  },
+
+  "departments": [
+    "CSE",
+    "ECE",
+    "EEE",
+    "MECH",
+    "CIVIL",
+    "AIDS"
+  ],
+
+  "years": [
+    "I",
+    "II",
+    "III",
+    "IV"
+  ],
+
+  "bloodGroups": [
+    "A+", "A-",
+    "B+", "B-",
+    "O+", "O-",
+    "AB+", "AB-",
+    "A1+", "A2+", "A2-",
+    "A2B+", "A2B-",
+    "Bombay+", "Bombay-",
+    "Rare",
+    "Other"
+  ],
+
+  "roles": {
+    "student": "student",
+    "admin": "admin",
+    "superAdmin": "superadmin",
+    "developer": "developer"
+  },
+
+  "attendanceStatus": {
+    "present": "present",
+    "absent": "absent",
+    "leave": "leave",
+    "unknown": "unknown"
+  },
+
+  "languages": {
+    "en": "English",
+    "es": "Español",
+    "fr": "Français",
+    "hi": "हिन्दी",
+    "de": "Deutsch"
+  },
+
+  "storage": {
+    "authToken": "authToken",
+    "userType": "userType",
+    "uid": "uid",
+    "currentUserEmail": "currentUserEmail",
+    "currentUserId": "currentUserId",
+    "currentAdminEmail": "currentAdminEmail",
+    "currentAdminUid": "currentAdminUid",
+    "currentAdminDepartment": "currentAdminDepartment",
+    "currentAdminYear": "currentAdminYear",
+    "currentAdminRole": "currentAdminRole",
+    "rememberMe": "rememberMe",
+    "theme": "theme",
+    "language": "language",
+    "deviceId": "deviceId"
+  },
+
+  "colors": {
+    "primary": "#2563eb",
+    "secondary": "#6d28d9",
+    "success": "#10b981",
+    "warning": "#f59e0b",
+    "danger": "#ef4444",
+    "info": "#3b82f6",
+    "lightBg": "#f8fafc",
+    "darkBg": "#0f172a",
+    "cardBg": "#ffffff"
+  },
+
+  "spacing": {
+    "xs": "0.25rem",
+    "sm": "0.5rem",
+    "md": "1rem",
+    "lg": "1.5rem",
+    "xl": "2rem",
+    "2xl": "3rem"
+  },
+
+  "fonts": {
+    "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "sizes": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.25rem",
+      "xl": "1.5rem",
+      "2xl": "2rem"
+    }
+  },
+
+  "validation": {
+    "emailPattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+    "phonePattern": "^[0-9]{10}$",
+    "passwordMinLength": 6,
+    "nameMinLength": 2,
+    "rollNoPattern": "^[A-Z0-9]+$"
+  },
+
+  "messages": {
+    "success": {
+      "signIn": "Successfully signed in!",
+      "signUp": "Account created successfully!",
+      "update": "Updated successfully!",
+      "delete": "Deleted successfully!",
+      "export": "Export successful!"
+    },
+    "error": {
+      "networkError": "Network error. Please check your connection.",
+      "permissionDenied": "You do not have permission to perform this action.",
+      "notFound": "Resource not found.",
+      "invalidInput": "Please fill in all required fields.",
+      "invalidEmail": "Please enter a valid email address.",
+      "invalidPassword": "Password must be at least 6 characters.",
+      "userNotFound": "User not found.",
+      "emailExists": "Email already registered."
+    }
+  },
+
+  "defaults": {
+    "theme": "light",
+    "language": "en",
+    "itemsPerPage": 10,
+    "pageSize": 20,
+    "refreshInterval": 5000,
+    "debounceDelay": 300
+  }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add User</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="user_details.css">
+    <link rel="stylesheet" href="ui-polish.css">
+    <link rel="stylesheet" href="ui-modern.css">
+    <link rel="stylesheet" href="bw-theme.css">
+    <link rel="stylesheet" href="responsive-fixes.css">
+    <script type="module" src="user_details.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Add User</h1>
+        <form id="userForm">
+            <div class="user-type">
+                <label>
+                    <input type="radio" name="userType" value="student" id="studentRadio" required>
+                    Student
+                </label>
+                <label>
+                    <input type="radio" name="userType" value="admin" id="adminRadio">
+                    Admin
+                </label>
+            </div>
+            <div class="input-group">
+                <input type="text" id="name" required>
+                <label>Name</label>
+            </div>
+            <div id="studentDetails" style="display: none;">
+                <div class="input-group">
+                    <input type="text" id="rollno" required>
+                    <label>Roll Number</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="regno" required>
+                    <label>Register Number</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="gmailid" required>
+                    <label>Gmail ID</label>
+                </div>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+        <p id="error" style="color:red"></p>
+    </div>
+</body>
+</html>

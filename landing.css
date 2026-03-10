@@ -1,0 +1,643 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+    background: #F3F4F6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    /* removed fade‑in opacity animation */
+    animation: none;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.landing-container {
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+    /* no entrance animation */
+    animation: none;
+}
+
+@keyframes slideInContainer {
+    from {
+        transform: translateY(40px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* Hero Section */
+.hero-section {
+    background: #FFFFFF;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 60px 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #E5E7EB;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: none;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.hero-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    background: #FFFFFF;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 20px;
+    text-shadow: none;
+    animation: none;
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-30px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #4B5563;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    animation: none;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: none;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-decoration: none;
+    min-width: 160px;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: #2563EB;
+    color: white;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover {
+    background: #1D4ED8;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #10B981;
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-secondary:hover {
+    background: #059669;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+.btn-secondary:active {
+    transform: translateY(-2px);
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+/* Features Section */
+.features-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: #FFFFFF;
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 30px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #E5E7EB;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: #111827;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #4B5563;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+    .landing-container {
+        animation: slideInContainer 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hero-section {
+        padding: 40px 25px;
+        margin-bottom: 30px;
+    }
+
+    .main-title {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        min-width: auto;
+        padding: 14px 28px;
+    }
+
+    .features-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .feature-card {
+        padding: 25px 15px;
+    }
+
+    .feature-icon {
+        font-size: 2.8rem;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .landing-container {
+        animation: slideInContainer 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hero-section {
+        padding: 25px 15px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .main-title {
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+        line-height: 1.3;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #4CAF50, #45a049);
+    }
+
+    .btn-secondary {
+        background: linear-gradient(135deg, #2196F3, #1976D2);
+    }
+
+    .features-section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .feature-card {
+        padding: 20px 12px;
+        border-radius: 8px;
+    }
+
+    .feature-icon {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+
+    .feature-card p {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+}
+
+/* Large Desktop (1440px and above) */
+@media (min-width: 1440px) {
+    .landing-container {
+        max-width: 1300px;
+    }
+
+    .hero-section {
+        padding: 80px 50px;
+    }
+
+    .main-title {
+        font-size: 3.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.3rem;
+    }
+}
+
+/* ===== LANDING PAGE ANIMATIONS ===== */
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+    }
+    70% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    }
+    50% {
+        box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+    20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Apply animations to feature cards */
+.feature-card {
+    animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.feature-card:nth-child(1) { animation-delay: 0.2s; }
+.feature-card:nth-child(2) { animation-delay: 0.3s; }
+.feature-card:nth-child(3) { animation-delay: 0.4s; }
+.feature-card:nth-child(4) { animation-delay: 0.5s; }
+.feature-card:nth-child(5) { animation-delay: 0.6s; }
+.feature-card:nth-child(6) { animation-delay: 0.7s; }
+
+/* Feature icon animation on hover */
+.feature-card:hover .feature-icon {
+    animation: float 2s ease-in-out infinite;
+}
+
+/* Buttons with enhanced animations */
+.btn {
+    animation: slideInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.btn:nth-child(1) { animation-delay: 0.5s; }
+.btn:nth-child(2) { animation-delay: 0.6s; }
+.btn:nth-child(3) { animation-delay: 0.7s; }
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-primary {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-primary:hover {
+    animation: pulse 1s ease-in-out;
+}
+
+.btn-secondary:hover {
+    animation: pulse 1s ease-in-out;
+}
+
+/* Main title animation */
+.main-title {
+    animation: none;
+}
+
+/* Subtitle animation */
+.subtitle {
+    animation: none;
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* Hero section hover effect */
+.hero-section:hover {
+    animation: none;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Feature icon entrance and interaction */
+.feature-icon {
+    animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.feature-card:nth-child(1) .feature-icon { animation-delay: 0.25s; }
+.feature-card:nth-child(2) .feature-icon { animation-delay: 0.35s; }
+.feature-card:nth-child(3) .feature-icon { animation-delay: 0.45s; }
+.feature-card:nth-child(4) .feature-icon { animation-delay: 0.55s; }
+.feature-card:nth-child(5) .feature-icon { animation-delay: 0.65s; }
+.feature-card:nth-child(6) .feature-icon { animation-delay: 0.75s; }
+
+/* Button loading state */
+.btn.loading {
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.btn.loading::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    margin-top: -9px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Smooth transitions on all interactive elements */
+.feature-card {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.feature-card:hover {
+    animation: none;
+}
+
+/* Actions button group animation */
+.action-buttons {
+    animation: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 1; }
+    to { opacity: 1; }
+}
+
+/* Gradient background animation */
+body {
+    animation: gradientShift 8s ease infinite, fadeInBg 0.8s ease-out;
+    background-attachment: fixed;
+}
+
+@keyframes fadeInBg {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Page transition animation */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Container entrance animation */
+.landing-container {
+    animation: fadeInScale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Enhanced button click animation */
+.btn:active {
+    animation: none;
+}
+
+/* Feature card text fade-in */
+.feature-card h3 {
+    animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.feature-card:nth-child(1) h3 { animation-delay: 0.3s; }
+.feature-card:nth-child(2) h3 { animation-delay: 0.4s; }
+.feature-card:nth-child(3) h3 { animation-delay: 0.5s; }
+.feature-card:nth-child(4) h3 { animation-delay: 0.6s; }
+.feature-card:nth-child(5) h3 { animation-delay: 0.7s; }
+.feature-card:nth-child(6) h3 { animation-delay: 0.8s; }
+
+.feature-card p {
+    animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.feature-card:nth-child(1) p { animation-delay: 0.35s; }
+.feature-card:nth-child(2) p { animation-delay: 0.45s; }
+.feature-card:nth-child(3) p { animation-delay: 0.55s; }
+.feature-card:nth-child(4) p { animation-delay: 0.65s; }
+.feature-card:nth-child(5) p { animation-delay: 0.75s; }
+.feature-card:nth-child(6) p { animation-delay: 0.85s; }
+
+/* Smooth motion for interaction-based elements */
+@media (prefers-reduced-motion: no-preference) {
+    * {
+        scroll-behavior: smooth;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Overrides to eliminate any remaining opacity animations on landing page */
+/* ensures first page elements appear instantly without fading */
+body,
+.landing-container,
+.hero-section,
+.main-title,
+.subtitle,
+.action-buttons,
+.feature-card,
+.feature-icon,
+.btn,
+.feature-card h3,
+.feature-card p {
+    animation: none !important;
+}
+
+/* neutralize keyframes that adjust opacity */
+@keyframes fadeInBg,
+@keyframes slideInContainer,
+@keyframes fadeInScale,
+@keyframes slideInDown,
+@keyframes fadeInUp,
+@keyframes fadeIn {
+    from { opacity: 1 !important; }
+    to { opacity: 1 !important; }
+}

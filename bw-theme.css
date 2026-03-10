@@ -1,0 +1,72 @@
+/* Black & White global theme - loaded last to override other styles */
+:root{
+  --bw-bg: #F1F5F9;
+  --bw-panel: #FFFFFF;
+  --bw-border: #e9ecef;
+  --bw-text: #222222;
+  --bw-muted: #6b6b6b;
+  --bw-icon: #CBD5E1;
+  --bw-accent: #3B82F6; /* primary blue */
+  --bw-accent-hover: #1E40AF; /* button hover */
+  --bw-sidebar: #0F172A; /* dark navy navbar */
+  --bw-sidebar-hover: #1a1f38; /* slightly lighter navy hover */
+  --bw-success: #22C55E; /* green */
+  --bw-error: #EF4444; /* red */
+  --bw-warning: #8B5CF6; /* purple */
+  --bw-radius: 12px;
+  --bw-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+html,body{
+  background: var(--bw-bg) !important;
+  color: var(--bw-text) !important;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Make all images grayscale */
+img, picture, svg { filter: grayscale(100%) contrast(95%) brightness(98%) !important }
+
+/* Dashboard layout surfaces */
+.dashboard, .main-content, .page { background: transparent !important }
+.sidebar { background: var(--bw-sidebar) !important; color: #fff !important }
+.sidebar .menu-item { color: #fff !important }
+.sidebar .menu-item.active, .sidebar .menu-item:hover { background: var(--bw-sidebar-hover) !important }
+
+/* Header */
+.header{ background: #fff !important; color: var(--bw-text) !important; border-bottom:1px solid var(--bw-border) !important }
+.header h1, .header .header-btn { color: var(--bw-text) !important }
+
+/* Panels and cards */
+.card, .stat-card, .chart-card, .activity-item, .feature-card, .report-card, .summary-card,
+.modal .modal-content { background: var(--bw-panel) !important; color: var(--bw-text) !important; border:1px solid var(--bw-border) !important; box-shadow: var(--bw-shadow) !important; border-radius: var(--bw-radius) !important; }
+
+/* Tables */
+table, .table-container { background: transparent !important }
+thead th { color: var(--bw-text) !important; border-bottom:1px solid var(--bw-border) !important }
+tbody tr { background: #fff !important; color: var(--bw-text) !important; border-bottom:1px solid var(--bw-border) !important; border-radius: var(--bw-radius) !important; box-shadow: var(--bw-shadow) !important; }
+tbody td { color: var(--bw-text) !important }
+
+/* Forms */
+input, select, textarea { background: #fff !important; color: var(--bw-text) !important; border:1px solid var(--bw-border) !important; border-radius: var(--bw-radius) !important; }
+
+/* Buttons */
+.btn-primary, .header-btn.primary, .btn.btn-primary { background: var(--bw-accent) !important; color: #fff !important; border-color: transparent !important; border-radius: var(--bw-radius) !important; }
+.btn-primary:hover, .header-btn.primary:hover, .btn.btn-primary:hover { background: var(--bw-accent-hover) !important; }
+.btn-secondary, .btn.btn-secondary { background: #fff !important; color: var(--bw-text) !important; border:1px solid var(--bw-border) !important; border-radius: var(--bw-radius) !important; }
+
+/* Status colors */
+.btn-success, .badge-success { background: var(--bw-success) !important; color: #fff !important; }
+.btn-error, .badge-error { background: var(--bw-error) !important; color: #fff !important; }
+.btn-warning, .badge-warning { background: var(--bw-warning) !important; color: #fff !important; }
+
+/* Links and icons */
+a, a * { color: var(--bw-text) !important; }
+.fas, .fa, i { color: var(--bw-icon) !important }
+
+/* Utility: ensure no colorful gradients remain */
+[style*="gradient"], [style*="linear-gradient"]{ background-image:none !important }
+
+/* Small screens: maintain high contrast */
+@media (max-width:900px){ .sidebar{ background:#111 !important } }
+
+/* End of bw-theme.css */

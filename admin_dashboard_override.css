@@ -1,0 +1,90 @@
+/* Strong, targeted overrides for admin-blue theme (loaded last) */
+body.admin-blue{
+  --panel-bg: #f0f7ff;
+  --panel-bg-2: #fbfdff;
+  --panel-border: rgba(4,32,53,0.06);
+  --panel-shadow: 0 10px 30px rgba(4,32,53,0.06);
+  --accent: #2563eb;
+  --text: #042035;
+  background: linear-gradient(180deg, #eaf4ff 0%, #ffffff 40%) !important;
+  color: var(--text) !important;
+  min-height: 100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Keep dashboard layout transparent so page background shows through */
+body.admin-blue .dashboard,
+body.admin-blue .main-content { background: transparent !important }
+
+/* Sidebar with soft blue surface */
+body.admin-blue .sidebar{
+  background: linear-gradient(180deg,#e6f6ff 0%, #eaf4ff 100%) !important;
+  border-right: 1px solid rgba(4,32,53,0.04) !important;
+}
+
+/* Panels / cards */
+body.admin-blue .stat-card,
+body.admin-blue .chart-card,
+body.admin-blue .report-card,
+body.admin-blue .summary-card,
+body.admin-blue .activity-item,
+body.admin-blue .modal .modal-content,
+body.admin-blue .card {
+  background: var(--panel-bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--panel-border) !important;
+  box-shadow: var(--panel-shadow) !important;
+}
+
+/* Slightly lighter surfaces inside tables/lists */
+body.admin-blue table tbody tr,
+body.admin-blue tbody td,
+body.admin-blue .table-container,
+body.admin-blue .page,
+body.admin-blue .page-header {
+  background: var(--panel-bg-2) !important;
+  color: var(--text) !important;
+}
+
+/* Inputs and selects keep white for contrast but with subtle border */
+body.admin-blue input,
+body.admin-blue select,
+body.admin-blue textarea{
+  background: #ffffff !important;
+  color: var(--text) !important;
+  border: 1px solid var(--panel-border) !important;
+}
+
+/* Sidebar menu accents */
+body.admin-blue .sidebar-menu .menu-item:hover{
+  background: linear-gradient(90deg, rgba(37,99,235,0.08), rgba(37,99,235,0.03)) !important;
+}
+body.admin-blue .sidebar-menu .menu-item.active{
+  background: linear-gradient(90deg, rgba(37,99,235,0.12), rgba(37,99,235,0.04)) !important;
+}
+
+/* Table header color */
+body.admin-blue thead th, body.admin-blue thead th *{ color:#04314a !important }
+
+/* Buttons using accent */
+body.admin-blue .btn-primary, body.admin-blue .header-btn.primary{
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+/* Do not use global catch-all background rules (they caused white inheritance). */
+
+/* Header: override explicit white header in original CSS */
+body.admin-blue .header{
+  background: linear-gradient(90deg, rgba(37,99,235,0.04), rgba(124,58,237,0.02)) !important;
+  color: var(--text) !important;
+  box-shadow: 0 2px 12px rgba(4,32,53,0.04) !important;
+  border-bottom: 1px solid rgba(4,32,53,0.04) !important;
+}
+body.admin-blue .header h1{ color: var(--text) !important }
+body.admin-blue .header-btn{ background: transparent !important; color: var(--text) !important; border: 1px solid rgba(11,18,32,0.04) !important }
+body.admin-blue .header-btn.primary{ background: linear-gradient(90deg,var(--accent),#1e40af) !important; color:#fff !important }
+
+/* Ensure sticky header doesn't appear as pure white */
+body.admin-blue .header[style], body.admin-blue .header{ background-clip: padding-box; }

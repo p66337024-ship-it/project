@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="developer_dashboard.css">
+    <link rel="stylesheet" href="ui-polish.css">
+    <link rel="stylesheet" href="ui-modern.css">
+    <link rel="stylesheet" href="bw-theme.css">
+    <link rel="stylesheet" href="responsive-fixes.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Welcome modal shown after sign-in -->
+        <div id="welcomeModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Welcome!</h2>
+                    <button class="close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Welcome to the Developer Dashboard. Use the sidebar to navigate between sections and start managing projects.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="welcomeModalCloseBtn">Got it</button>
+                </div>
+            </div>
+        </div>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-code"></i> Developer Portal</h3>
+                <p>Development System</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a class="menu-item active" data-page="dashboard"><i class="fas fa-tachometer-alt"></i>Dashboard</a></li>
+                <li><a class="menu-item" data-page="projects"><i class="fas fa-project-diagram"></i>Projects</a></li>
+                <li><a class="menu-item" data-page="tasks"><i class="fas fa-tasks"></i>Tasks</a></li>
+                <li><a class="menu-item" data-page="admins"><i class="fas fa-users-cog"></i>Admin Management</a></li>
+                <li><a class="menu-item" data-page="deviceBinding"><i class="fas fa-mobile-alt"></i>Device Binding</a></li>
+                <li><a class="menu-item" data-page="apis"><i class="fas fa-plug"></i>APIs</a></li>
+                <li><a class="menu-item" data-page="documentation"><i class="fas fa-book"></i>Documentation</a></li>
+                <li><a class="menu-item" data-page="settings"><i class="fas fa-cog"></i>Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn primary" id="newProjectBtn"><i class="fas fa-plus"></i>New Project</button>
+                    <button class="header-btn profile" id="profileBtn"><i class="fas fa-user"></i>Profile</button>
+                    <button class="header-btn logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i>Logout</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboardPage">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <h3>Total Projects</h3>
+                            <p id="totalProjects">0</p>
+                            <span class="stat-change positive">+2 this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-content">
+                            <h3>Active Tasks</h3>
+                            <p id="activeTasks">0</p>
+                            <span class="stat-change positive">5 in progress</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <h3>Completed Tasks</h3>
+                            <p id="completedTasks">0</p>
+                            <span class="stat-change positive">15 this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🐛</div>
+                        <div class="stat-content">
+                            <h3>Open Issues</h3>
+                            <p id="openIssues">0</p>
+                            <span class="stat-change negative">3 high priority</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Project Status</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="projectChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Task Completion Trend</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="taskChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <div class="activity-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <div class="activity-list" id="activityList">
+                        <p class="empty-state">No recent activity</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Page -->
+            <div class="page" id="projectsPage">
+                <div class="page-header">
+                    <h2>Projects</h2>
+                    <button class="btn btn-primary" id="addProjectBtn"><i class="fas fa-plus"></i>Add Project</button>
+                </div>
+                <div class="projects-list" id="projectsList">
+                    <p class="empty-state">No projects yet. Create your first project!</p>
+                </div>
+            </div>
+
+            <!-- Tasks Page -->
+            <div class="page" id="tasksPage">
+                <div class="page-header">
+                    <h2>Tasks</h2>
+                    <button class="btn btn-primary" id="addTaskBtn"><i class="fas fa-plus"></i>Add Task</button>
+                </div>
+                <div class="filters-bar">
+                    <input type="text" id="searchTasks" placeholder="Search tasks...">
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="todo">To Do</option>
+                        <option value="inprogress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <select id="priorityFilter">
+                        <option value="">All Priority</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="tasks-list" id="tasksList">
+                    <p class="empty-state">No tasks yet.</p>
+                </div>
+            </div>
+
+            <!-- Admin Management Page -->
+            <div class="page" id="adminsPage">
+                <div class="page-header">
+                    <h2>Admin Management</h2>
+                    <button class="btn btn-primary" id="addAdminBtn"><i class="fas fa-plus"></i>Add Admin</button>
+                </div>
+                <div class="admins-list" id="adminsList">
+                    <p class="empty-state">No admins yet.</p>
+                </div>
+            </div>
+
+            <!-- Device Binding Page -->
+            <div class="page" id="deviceBindingPage">
+                <div class="page-header">
+                    <h2>Device Binding Management</h2>
+                </div>
+                <div class="device-binding-container">
+                    <div class="device-binding-section">
+                        <h3>Search & Manage Device Bindings</h3>
+                        <div class="search-section">
+                            <input type="text" id="studentSearchInput" placeholder="Enter student email or roll number..." class="search-input">
+                            <button class="btn btn-primary" id="searchStudentBtn"><i class="fas fa-search"></i>Search</button>
+                        </div>
+                        <div id="studentSearchResults" class="search-results" style="display:none;">
+                            <h4>Search Results</h4>
+                            <div id="studentResultsList"></div>
+                        </div>
+                    </div>
+
+                    <div class="device-binding-section">
+                        <h3>Bind Device to Student</h3>
+                        <form id="bindDeviceForm">
+                            <div class="form-group">
+                                <label for="bindStudentEmail">Student Email:</label>
+                                <input type="email" id="bindStudentEmail" placeholder="student@mtec.ac.in" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bindDeviceId">Device ID:</label>
+                                <input type="text" id="bindDeviceId" placeholder="Enter device ID to bind" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-link"></i>Bind Device</button>
+                        </form>
+                        <div style="height:12px"></div>
+                        <h4>Unbind Device(s) by Student</h4>
+                        <form id="unbindByStudentForm">
+                            <div class="form-group">
+                                <label for="unbindStudentName">Student Name:</label>
+                                <input type="text" id="unbindStudentName" placeholder="Student full name (or partial)" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="unbindStudentEmail">Student Gmail (exact):</label>
+                                <input type="email" id="unbindStudentEmail" placeholder="student@gmail.com" required>
+                            </div>
+                            <button type="submit" class="btn btn-danger"><i class="fas fa-unlink"></i>Unbind Matching Devices</button>
+                        </form>
+                    </div>
+
+                    <div class="device-binding-section">
+                        <h3>All Device Bindings</h3>
+                        <div id="allBindingsList" class="bindings-list">
+                            <p class="empty-state">No device bindings found. Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APIs Page -->
+            <div class="page" id="apisPage">
+                <div class="page-header">
+                    <h2>APIs</h2>
+                    <button class="btn btn-primary" id="addApiBtn"><i class="fas fa-plus"></i>Add API</button>
+                </div>
+                <div class="apis-list" id="apisList">
+                    <p class="empty-state">No APIs documented yet.</p>
+                </div>
+            </div>
+
+            <!-- Documentation Page -->
+            <div class="page" id="documentationPage">
+                <div class="page-header">
+                    <h2>Documentation</h2>
+                    <button class="btn btn-primary" id="addDocBtn"><i class="fas fa-plus"></i>Add Document</button>
+                </div>
+                <div class="docs-list" id="docsList">
+                    <p class="empty-state">No documentation yet.</p>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="settingsPage">
+                <div class="settings-container">
+                    <h2>Settings</h2>
+                    <div class="settings-section">
+                        <h3>Account Settings</h3>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="developerName">Full Name:</label>
+                                <input type="text" id="developerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="developerEmail">Email:</label>
+                                <input type="email" id="developerEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="developerPhone">Phone:</label>
+                                <input type="tel" id="developerPhone">
+                            </div>
+                            <div class="form-group">
+                                <label for="developerSkills">Skills:</label>
+                                <textarea id="developerSkills" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                    <div class="settings-section">
+                        <h3>Attendance Settings</h3>
+                        <form id="attendanceSettingsForm">
+                            <div class="form-group">
+                                <label for="allowedWifiIpInput">Allowed WiFi IPs</label>
+                                <div style="display:flex;gap:8px;align-items:center">
+                                    <input type="text" id="allowedWifiIpInput" placeholder="e.g. 192.168.1.3 or 223.185.26.86" style="flex:1">
+                                    <button type="button" id="addAllowedIpBtn" class="btn">Add IP</button>
+                                </div>
+                                <small>Use Add to append a single IP. Remove items from the list below.</small>
+                                <ul id="allowedWifiList" style="margin-top:8px;padding-left:18px"></ul>
+                                <label style="margin-top:12px" for="allowedSubnetInput">Allowed WiFi Subnets</label>
+                                <div style="display:flex;gap:8px;align-items:center">
+                                    <input type="text" id="allowedSubnetInput" placeholder="e.g. 192.168.1." style="flex:1">
+                                    <button type="button" id="addAllowedSubnetBtn" class="btn">Add Subnet</button>
+                                </div>
+                                <small>Add subnet prefixes (e.g., 192.168.1.) to allow ranges.</small>
+                                <ul id="allowedSubnetList" style="margin-top:8px;padding-left:18px"></ul>
+                            </div>
+                            <div class="form-group">
+                                <label for="skipGeoCheckbox">Skip Geolocation (testing):</label>
+                                <input type="checkbox" id="skipGeoCheckbox">
+                            </div>
+                            <div class="form-group">
+                                <button type="button" id="saveAttendanceSettings" class="btn btn-primary">Save Attendance Settings</button>
+                                <button type="button" id="clearAttendanceSettings" class="btn">Clear</button>
+                            </div>
+                            <div class="form-group">
+                                <label>Developer Test Credentials:</label>
+                                <div>
+                                    <button type="button" id="setDevCredentials" class="btn">Set Dev Credentials</button>
+                                    <button type="button" id="clearDevCredentials" class="btn">Clear Dev Credentials</button>
+                                </div>
+                                <small>Click "Set" to write the test developer credentials to localStorage (for local testing).</small>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Developer Profile</h2>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="profileName">Name:</label>
+                        <input type="text" id="profileName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email:</label>
+                        <input type="email" id="profileEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileDepartment">Department:</label>
+                        <input type="text" id="profileDepartment">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileSpecialization">Specialization:</label>
+                        <input type="text" id="profileSpecialization">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div id="addProjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Project</h2>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addProjectForm">
+                    <div class="form-group">
+                        <label for="projectName">Project Name:</label>
+                        <input type="text" id="projectName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectDescription">Description:</label>
+                        <textarea id="projectDescription" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectTechnology">Technology:</label>
+                        <input type="text" id="projectTechnology" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectStatus">Status:</label>
+                        <select id="projectStatus" required>
+                            <option value="planning">Planning</option>
+                            <option value="development">Development</option>
+                            <option value="testing">Testing</option>
+                            <option value="deployed">Deployed</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Project</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="addTaskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Task</h2>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addTaskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title:</label>
+                        <input type="text" id="taskTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskProject">Project:</label>
+                        <select id="taskProject" required>
+                            <option value="">Select a project</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Description:</label>
+                        <textarea id="taskDescription" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriority">Priority:</label>
+                        <select id="taskPriority" required>
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskStatus">Status:</label>
+                        <select id="taskStatus" required>
+                            <option value="todo">To Do</option>
+                            <option value="inprogress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Admin Modal -->
+    <div id="addAdminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Admin</h2>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addAdminForm">
+                    <div class="form-group">
+                        <label for="adminName">Full Name:</label>
+                        <input type="text" id="adminName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminEmail">Email:</label>
+                        <input type="email" id="adminEmail" required pattern="[^@\s]+@smtec\.ac\.in" title="Email must be at smtec.ac.in">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password:</label>
+                        <input type="password" id="adminPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminRole">Role:</label>
+                        <select id="adminRole" required>
+                            <option value="admin">Admin</option>
+                            <option value="superadmin">Super Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminDepartment">Department:</label>
+                        <input type="text" id="adminDepartment" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminYear">Year:</label>
+                        <select id="adminYear" required>
+                            <option value="">Select Year</option>
+                            <option value="I">Year 1 (I)</option>
+                            <option value="II">Year 2 (II)</option>
+                            <option value="III">Year 3 (III)</option>
+                            <option value="IV">Year 4 (IV)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Admin</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Admin Modal -->
+    <div id="editAdminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Admin</h2>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editAdminForm">
+                    <input type="hidden" id="editAdminId">
+                    <div class="form-group">
+                        <label for="editAdminName">Full Name:</label>
+                        <input type="text" id="editAdminName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editAdminEmail">Email:</label>
+                        <input type="email" id="editAdminEmail" required pattern="[^@\s]+@smtec\.ac\.in" title="Email must be at smtec.ac.in">
+                    </div>
+                    <div class="form-group">
+                        <label for="editAdminRole">Role:</label>
+                        <select id="editAdminRole" required>
+                            <option value="admin">Admin</option>
+                            <option value="superadmin">Super Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editAdminDepartment">Department:</label>
+                        <input type="text" id="editAdminDepartment">
+                    </div>
+                    <div class="form-group">
+                        <label for="editAdminYear">Year:</label>
+                        <select id="editAdminYear">
+                            <option value="">Select Year</option>
+                            <option value="I">Year 1 (I)</option>
+                            <option value="II">Year 2 (II)</option>
+                            <option value="III">Year 3 (III)</option>
+                            <option value="IV">Year 4 (IV)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Admin</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+        <button id="closeNotification" class="close-notification">&times;</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="developer_dashboard.js"></script>
+</body>
+</html>

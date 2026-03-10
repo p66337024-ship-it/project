@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Test Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ui-polish.css">
+    <link rel="stylesheet" href="ui-modern.css">
+    <link rel="stylesheet" href="bw-theme.css">
+</head>
+<body>
+    <h1>Creating Test Admin...</h1>
+    <div id="status">Initializing...</div>
+
+    <script type="module">
+        // Firebase imports
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js';
+        import { getAuth, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js';
+        import { getDatabase, ref, set } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA7CjJb3SpL6Lcf0KKil6vMcdDIrUvuZ60",
+            authDomain: "the-final-8602e.firebaseapp.com",
+            projectId: "the-final-8602e",
+            storageBucket: "the-final-8602e.firebasestorage.app",
+            messagingSenderId: "219785573543",
+            appId: "1:219785573543:web:30d21a7fbdfe6eec025782"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+
+        const statusDiv = document.getElementById('status');
+
+        async function createTestAdmin() {
+            try {
+                statusDiv.textContent = 'Creating admin user in Firebase Auth...';
+
+                // Interactive creation: prompt for admin email/password to avoid hardcoded test IDs
+                const email = prompt('Enter admin email to create:');
+                if (!email) { statusDiv.textContent = 'Cancelled: no email provided'; return; }
+                const password = prompt('Enter password for new admin:');
+                if (!password) { statusDiv.textContent = 'Cancelled: no password provided'; return; }
+
+                // Create admin user in Firebase Auth
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+
+                statusDiv.textContent = 'Adding admin to database...';
+
+                // Add admin to database
+                const adminRef = ref(database, 'admins/' + email.replace(/\./g,'_'));
+                await set(adminRef, {
+                    email: email,
+                    uid: userCredential.user.uid,
+                    name: 'New Admin',
+                    department: '',
+                    phone: '',
+                    createdAt: new Date().toISOString(),
+                    createdBy: 'interactive'
+                });
+
+                statusDiv.innerHTML = `
+                    <h2>Admin created successfully!</h2>
+                    <p><strong>Email:</strong> ${email}</p>
+                    <p><a href="auth.html">Go to Login</a></p>
+                `;
+
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <h2>Error creating test admin:</h2>
+                    <p>${error.message}</p>
+                    <p><a href="auth.html">Go to Login</a></p>
+                `;
+            }
+        }
+
+        // Run the function
+        createTestAdmin();
+    </script>
+</body>
+</html>

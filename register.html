@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - Attendance Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="register.css">
+    <link rel="stylesheet" href="ui-polish.css">
+    <link rel="stylesheet" href="ui-modern.css">
+    <link rel="stylesheet" href="bw-theme.css">
+    <link rel="stylesheet" href="auth-modern.css">
+    <link rel="stylesheet" href="responsive-fixes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="module" src="register.js"></script>
+    <script src="auth-enhanced.js"></script>
+</head>
+
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <h1>🎓 Create Account</h1>
+                <p>Join your institution's attendance system</p>
+            </div>
+
+            <div class="register-form">
+                <div class="form-section">
+                    <h3 class="section-title">Personal Information</h3>
+
+                    <div class="form-field">
+                        <input type="text" id="name" placeholder=" " required>
+                        <label for="name">Student Name</label>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field flex-1">
+                            <input type="date" id="dob" required>
+                            <label for="dob">Date of Birth</label>
+                        </div>
+
+                        <div class="form-field flex-1">
+                            <select id="bloodGroup" required>
+                                    <option value="">Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="A1+">A1+</option>
+                                    <option value="A2+">A2+</option>
+                                    <option value="A2-">A2-</option>
+                                    <option value="A2B+">A2B+</option>
+                                    <option value="A2B-">A2B-</option>
+                                    <option value="Bombay+">Bombay+</option>
+                                    <option value="Bombay-">Bombay-</option>
+                                    <option value="Rare">Rare - Please specify</option>
+                                    <option value="Other">Other / Unknown</option>
+                                </select>
+                            <label for="bloodGroup">Blood Group</label>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <input type="tel" id="mobile" inputmode="numeric" pattern="[0-9]*" placeholder=" " required>
+                        <label for="mobile">Mobile Number</label>
+                    </div>
+
+                    <div class="form-field">
+                        <input type="email" id="email" placeholder=" " required>
+                        <label for="email">Email ID</label>
+                    </div>
+
+                    <div class="form-field">
+                        <div style="position: relative;">
+                            <input type="password" id="password" placeholder=" " required>
+                            <label for="password">Password</label>
+                            <button type="button" class="password-toggle" onclick="togglePassword()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #95a3b3; font-size: 1.1rem;">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">Academic Information</h3>
+
+                    <div class="form-field">
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="MECH">MECH</option>
+                            <option value="CIVIL">CIVIL</option>
+                            <option value="AIDS">AIDS</option>
+                        </select>
+                        <label for="department">Department</label>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field flex-1">
+                            <select id="year" required>
+                                <option value="">Select Year</option>
+                                <option value="I">Year 1 (I)</option>
+                                <option value="II">Year 2 (II)</option>
+                                <option value="III">Year 3 (III)</option>
+                                <option value="IV">Year 4 (IV)</option>
+                            </select>
+                            <label for="year">Year</label>
+                        </div>
+
+                        <div class="form-field flex-1">
+                            <input type="text" id="rollNo" placeholder=" " required>
+                            <label for="rollNo">Roll Number</label>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <input type="text" id="regNo" placeholder=" " required>
+                        <label for="regNo">Register Number</label>
+                    </div>
+                </div>
+
+                <div id="error" class="error-message"></div>
+
+                <button class="register-btn" onclick="registeruser()">
+                    <span>Create Account</span>
+                </button>
+
+                <p class="footer-text">Already have an account? <a href="auth.html">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

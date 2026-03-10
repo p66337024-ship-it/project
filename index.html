@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Attendance Management System - Secure and efficient attendance tracking">
+    <meta name="theme-color" content="#6d28d9">
+    <title>Attendance Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="theme-styles.css">
+    <link rel="stylesheet" href="ui-polish.css">
+    <link rel="stylesheet" href="ui-modern.css">
+    <link rel="stylesheet" href="bw-theme.css">
+    <link rel="stylesheet" href="responsive-fixes.css">
+</head>
+<body>
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Header with Language and Accessibility Controls -->
+    <header class="page-header" role="banner">
+        <div class="header-controls">
+            <div id="languageContainer"></div>
+            <div id="accessibilityContainer"></div>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <div class="landing-container">
+            <div class="hero-section">
+                <h1 class="main-title" data-i18n="app.title">Attendance Management System</h1>
+                <p class="subtitle">Secure and efficient attendance tracking for educational institutions</p>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="window.location.href='auth.html'" aria-label="Get started with authentication">
+                        <span class="btn-icon">📝</span>
+                        <span data-i18n="btn.login">Get Started</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='register.html'" aria-label="Register as a new student">
+                        <span class="btn-icon">➕</span>
+                        <span>Register</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="features-section" role="region" aria-label="Features">
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">👥</div>
+                    <h3>Student Management</h3>
+                    <p>Easy student registration and profile management</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">📊</div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Live attendance tracking with visual reports</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">🔒</div>
+                    <h3>Secure OTP System</h3>
+                    <p>OTP-based attendance marking with 3-minute validity</p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .page-header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            padding: 1rem;
+            z-index: 1000;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                top: auto;
+                bottom: 0;
+                left: 0;
+                right: auto;
+                padding: 0.5rem;
+                gap: 0.5rem;
+            }
+
+            .header-controls {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="theme.js"></script>
+    <script src="ui-components.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Language Selector
+            const langSelector = new LanguageSelector();
+            document.getElementById('languageContainer').appendChild(langSelector.render());
+
+            // Initialize Accessibility Menu
+            const accessibilityMenu = new AccessibilityMenu();
+            const { container: a11yContainer } = accessibilityMenu.render();
+            document.getElementById('accessibilityContainer').appendChild(a11yContainer);
+
+            // Initialize Theme Toggle Button
+            const themeToggle = new ThemeToggleButton();
+            document.body.appendChild(themeToggle.render());
+
+            // Handle language changes for i18n
+            window.addEventListener('languagechange', () => {
+                themeManager.translatePage();
+            });
+        });
+    </script>
+</body>
+</html>

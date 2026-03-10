@@ -1,0 +1,59 @@
+/* Targeted fixes for students table and edit modal
+   - Enforce proper table layout on desktop
+   - Keep mobile card-style responsive but improved
+   - Prevent action buttons wrapping
+   - Improve alignment and spacing in modal/form
+*/
+
+/* Desktop: ensure table behaves like a table */
+@media (min-width: 701px) {
+  .students-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    font-size: 0.95rem;
+  }
+
+  .students-table thead { display: table-header-group; }
+  .students-table tbody { display: table-row-group; }
+  .students-table tr { display: table-row; border: none; background: transparent; }
+  .students-table th, .students-table td { display: table-cell; padding: 10px 12px; text-align: left; vertical-align: middle; }
+
+  /* Actions column fixed width and right aligned */
+  .students-table th.actions, .students-table td.actions { width: 140px; text-align: center; }
+  .students-table td.actions { white-space: nowrap; }
+
+  .students-table td.actions .btn-view, .students-table td.actions .btn-edit, .students-table td.actions .btn-delete {
+    display: inline-block; margin: 0 4px; vertical-align: middle; padding: 6px 8px;
+  }
+}
+
+/* Mobile improvements: card style but neater */
+@media (max-width: 700px) {
+  .students-table { width: 100%; font-size: 0.87rem; }
+  .students-table thead { display: none; }
+  .students-table tbody tr { display: block; margin-bottom: 12px; border: 1px solid #e6e6e6; border-radius: 8px; background: #fff; padding: 8px; }
+  .students-table td { display: block; padding: 8px 10px; text-align: left; position: relative; border-bottom: 1px solid #f4f4f4; }
+  .students-table td:last-child { border-bottom: none; }
+  .students-table td:before { content: attr(data-label); font-weight: 700; display: block; margin-bottom: 6px; color: #444; }
+
+  /* Actions row: keep buttons in a row and horizontally scrollable if necessary */
+  .students-table td.actions { display: flex; gap: 8px; align-items: center; justify-content: flex-start; overflow-x: auto; padding: 8px 0; }
+  .students-table td.actions .btn-view, .students-table td.actions .btn-edit, .students-table td.actions .btn-delete { flex: 0 0 auto; }
+}
+
+/* Modal form tweaks to avoid overflow and improve spacing */
+#editStudentModal .modal-content { max-width: 640px; width: 94%; }
+#editStudentModal .modal-body { padding: 16px; }
+#editStudentModal .form-group { margin-bottom: 12px; }
+#editStudentModal .form-group input, #editStudentModal .form-group select { width: 100%; box-sizing: border-box; }
+#editStudentModal .modal-footer { display:flex; gap:8px; justify-content:flex-end; }
+#editStudentModal .modal-footer button { min-width: 120px; }
+
+/* Ensure icons inside action buttons keep consistent size */
+.students-table .fa-eye, .students-table .fa-edit, .students-table .fa-trash { font-size: 1rem; }
+
+/* Small utility: ensure table container doesn't clip shadows on small devices */
+.table-container { overflow: visible; }

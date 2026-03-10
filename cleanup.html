@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Cleanup Tool</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>🗑️</text></svg>'>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px; }
+        .container { background: #fff; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.1); max-width:600px; width:100%; padding:40px; }
+        h1 { color:#333; margin-bottom:10px; text-align:center }
+        .subtitle { color:#666; text-align:center; margin-bottom:30px; font-size:14px }
+        .warning { background:#fff3cd; border:1px solid #ffc107; border-radius:8px; padding:15px; margin-bottom:30px; color:#856404 }
+        .warning h3{ margin-bottom:10px; font-size:16px }
+        .warning ul{ margin-left:20px; font-size:14px }
+        .info-box { background:#e7f3ff; border:1px solid #2196F3; border-radius:8px; padding:15px; margin-bottom:30px; color:#0c48a6; font-size:14px }
+        .info-box strong { display:block; margin-bottom:8px; font-size:16px }
+        .button-group { display:flex; gap:10px; justify-content:center }
+        button { padding:12px 30px; border:none; border-radius:6px; font-size:16px; font-weight:600; cursor:pointer; transition:all .3s ease }
+        .btn-cleanup { background:#dc3545; color:#fff; flex:1 }
+        .btn-cleanup:hover{ background:#c82333; transform:translateY(-2px); box-shadow:0 5px 15px rgba(220,53,69,0.3) }
+        .btn-cleanup:disabled{ background:#ccc; cursor:not-allowed; transform:none }
+        .btn-cancel{ background:#6c757d; color:#fff; flex:1 }
+        .btn-cancel:hover{ background:#5a6268; transform:translateY(-2px) }
+        .log-container{ margin-top:30px; background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:15px; max-height:300px; overflow-y:auto; display:none }
+        .log-container h3{ font-size:14px; color:#333 }
+        #logOutput{ font-family: 'Courier New', monospace; font-size:12px; color:#333; white-space:pre-wrap; word-break:break-word }
+        .log-entry{ padding:3px 0; border-bottom:1px solid #e9ecef }
+        .log-entry.success{ color:#28a745 }
+        .log-entry.error{ color:#dc3545 }
+        .log-entry.info{ color:#17a2b8 }
+        .success-message{ background:#d4edda; border:1px solid #28a745; border-radius:8px; padding:15px; color:#155724; margin-top:20px; display:none; text-align:center }
+        .success-message h3{ margin-bottom:10px; font-size:18px }
+        .spinner{ display:none; text-align:center; margin:20px 0 }
+        .spinner.active{ display:block }
+        .loader{ border:4px solid #f3f3f3; border-top:4px solid #667eea; border-radius:50%; width:40px; height:40px; animation:spin 1s linear infinite; margin:0 auto }
+        @keyframes spin{ 0%{ transform:rotate(0deg) } 100%{ transform:rotate(360deg) } }
+    </style>
+    <link rel="stylesheet" href="bw-theme.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🗑️ Database Cleanup Tool</h1>
+        <p class="subtitle">Remove all admin and student data except developer account</p>
+
+        <div class="warning">
+            <h3>⚠️ Warning: This Action Cannot Be Undone</h3>
+            <ul>
+                <li>All admin accounts will be deleted (except leavboys5@gmail.com)</li>
+                <li>All student records will be permanently removed</li>
+                <li>All attendance data will be cleared</li>
+                <li>All activity logs will be deleted</li>
+                <li>This action is irreversible - make sure you have a backup!</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <strong>Developer Account to Keep:</strong>
+            leavboys5@gmail.com
+        </div>
+
+        <div class="spinner" id="spinner">
+            <div class="loader"></div>
+            <p style="color: #667eea; margin-top: 10px;">Processing cleanup...</p>
+        </div>
+
+        <div class="button-group" id="buttonGroup">
+            <button class="btn-cancel" onclick="location.reload()">Cancel</button>
+            <button class="btn-cleanup" onclick="startCleanup()">Proceed with Cleanup</button>
+        </div>
+
+        <div class="log-container" id="logContainer">
+            <h3>📋 Cleanup Log</h3>
+            <div id="logOutput"></div>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <h3>✅ Cleanup Complete!</h3>
+            <p>Database has been successfully cleaned. Only leavboys5@gmail.com developer account remains.</p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js';
+        import { getDatabase, ref, remove, get, child } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA7CjJb3SpL6Lcf0KKil6vMcdDIrUvuZ60",
+            authDomain: "the-final-8602e.firebaseapp.com",
+            projectId: "the-final-8602e",
+            storageBucket: "the-final-8602e.firebasestorage.app",
+            messagingSenderId: "219785573543",
+            appId: "1:219785573543:web:30d21a7fbdfe6eec025782"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        window.startCleanup = async function() {
+            const developerEmail = 'leavboys5@gmail.com';
+            const developerEmailId = developerEmail.replace(/\./g, '_');
+
+            document.getElementById('buttonGroup').style.display = 'none';
+            document.getElementById('spinner').classList.add('active');
+            document.getElementById('logContainer').style.display = 'block';
+
+            async function log(message, type = 'info') {
+                const logOutput = document.getElementById('logOutput');
+                const entry = document.createElement('div');
+                entry.className = `log-entry ${type}`;
+                entry.textContent = message;
+                logOutput.appendChild(entry);
+                logOutput.parentElement.scrollTop = logOutput.parentElement.scrollHeight;
+            }
+
+            try {
+                // Step 1: Remove all admin accounts except developer
+                await log('📋 Removing admin accounts (except developer)...', 'info');
+                const adminsRef = ref(database, 'admins');
+                const adminsSnapshot = await get(adminsRef);
+
+                if (adminsSnapshot.exists()) {
+                    const admins = adminsSnapshot.val();
+                    for (const adminKey in admins) {
+                        if (adminKey !== developerEmailId) {
+                            await log(`   Removing admin: ${adminKey}`, 'info');
+                            await remove(child(adminsRef, adminKey));
+                        }
+                    }
+                    await log('✅ All admins (except developer) removed', 'success');
+                } else {
+                    await log('ℹ️ No admin records found', 'info');
+                }
+
+                // Step 2: Remove all students
+                await log('👥 Removing all student records...', 'info');
+                const studentsRef = ref(database, 'students');
+                const studentsSnapshot = await get(studentsRef);
+
+                if (studentsSnapshot.exists()) {
+                    const students = studentsSnapshot.val();
+                    const studentKeys = Object.keys(students);
+                    await log(`   Found ${studentKeys.length} students. Removing...`, 'info');
+
+                    for (const studentKey of studentKeys) {
+                        await remove(child(studentsRef, studentKey));
+                    }
+                    await log('✅ All students removed', 'success');
+                } else {
+                    await log('ℹ️ No student records found', 'info');
+                }
+
+                // Step 3: Remove all attendance data
+                await log('📊 Removing attendance data...', 'info');
+                const attendanceRef = ref(database, 'attendance');
+                const attendanceSnapshot = await get(attendanceRef);
+
+                if (attendanceSnapshot.exists()) {
+                    await log('   Removing all attendance records...', 'info');
+                    await remove(attendanceRef);
+                    await log('✅ All attendance data removed', 'success');
+                } else {
+                    await log('ℹ️ No attendance records found', 'info');
+                }
+
+                // Step 4: Remove activity log
+                await log('📝 Removing activity log...', 'info');
+                const activityRef = ref(database, 'activity');
+                const activitySnapshot = await get(activityRef);
+
+                if (activitySnapshot.exists()) {
+                    await log('   Removing all activity records...', 'info');
+                    await remove(activityRef);
+                    await log('✅ All activity records removed', 'success');
+                } else {
+                    await log('ℹ️ No activity records found', 'info');
+                }
+
+                // Step 5: Remove current OTP
+                await log('🔐 Clearing OTP...', 'info');
+                const otpRef = ref(database, 'currentOTP');
+                await remove(otpRef);
+                await log('✅ OTP cleared', 'success');
+
+                // Step 6: Remove admin settings
+                await log('⚙️ Clearing admin settings...', 'info');
+                const settingsRef = ref(database, 'adminSettings');
+                await remove(settingsRef);
+                await log('✅ Admin settings cleared', 'success');
+
+                await log('\n✅ DATABASE CLEANUP COMPLETE!', 'success');
+                await log(`✅ Developer account (${developerEmail}) has been preserved`, 'success');
+
+                document.getElementById('spinner').classList.remove('active');
+                document.getElementById('successMessage').style.display = 'block';
+
+            } catch (error) {
+                await log(`\n❌ Error during cleanup: ${error.message}`, 'error');
+                document.getElementById('spinner').classList.remove('active');
+                document.getElementById('buttonGroup').style.display = 'flex';
+            }
+        };
+    </script>
+</body>
+</html>
